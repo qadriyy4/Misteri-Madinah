@@ -6,85 +6,20 @@
 
 body {
     font-family: Georgia, "Times New Roman", serif;
-    background: #fff9fc;
-    color: #493b46;
+    background: #18151a;
+    color: #f8f1f5;
     min-height: 100vh;
-    overflow-x: hidden;
 }
 
 
-/* =====================================================
-   FLOATING FLOWERS
-===================================================== */
-
-.flowers {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 0;
-}
-
-.flowers span {
-    position: absolute;
-    font-size: 28px;
-    animation: floatFlower 8s linear infinite;
-    opacity: 0.5;
-}
-
-.flowers span:nth-child(1) {
-    left: 5%;
-}
-
-.flowers span:nth-child(2) {
-    left: 25%;
-    animation-delay: 2s;
-}
-
-.flowers span:nth-child(3) {
-    left: 50%;
-    animation-delay: 4s;
-}
-
-.flowers span:nth-child(4) {
-    left: 70%;
-    animation-delay: 1s;
-}
-
-.flowers span:nth-child(5) {
-    left: 85%;
-    animation-delay: 5s;
-}
-
-.flowers span:nth-child(6) {
-    left: 95%;
-    animation-delay: 3s;
-}
-
-@keyframes floatFlower {
-
-    0% {
-        top: -10%;
-        transform: rotate(0deg);
-    }
-
-    100% {
-        top: 110%;
-        transform: rotate(360deg);
-    }
-}
-
-
-/* =====================================================
-   GENERAL
-===================================================== */
+/* ================= GENERAL ================= */
 
 .screen {
     display: none;
     min-height: 100vh;
-    padding: 30px;
+    padding: 25px;
     position: relative;
-    z-index: 1;
+    overflow: hidden;
 }
 
 .screen.active {
@@ -97,114 +32,142 @@ button {
     font-family: inherit;
     cursor: pointer;
     border: none;
-    transition: 0.25s;
+    transition: 0.2s ease;
 }
 
 button:hover {
     transform: translateY(-3px);
 }
 
+.hidden {
+    display: none !important;
+}
 
-/* =====================================================
-   START
-===================================================== */
+
+/* ================= FLOWERS ================= */
+
+.decor {
+    position: fixed;
+    pointer-events: none;
+    opacity: 0.45;
+    font-size: 45px;
+}
+
+.flower-a {
+    top: 8%;
+    left: 6%;
+}
+
+.flower-b {
+    top: 15%;
+    right: 7%;
+}
+
+.flower-c {
+    bottom: 10%;
+    left: 8%;
+}
+
+.flower-d {
+    bottom: 7%;
+    right: 8%;
+}
+
+
+/* ================= CARDS ================= */
+
+.card {
+    background: #241f25;
+    border: 2px solid #d6a8bd;
+    box-shadow:
+        0 20px 50px rgba(0,0,0,0.35);
+}
+
+
+/* ================= START ================= */
 
 #startScreen {
     background:
-        radial-gradient(circle at center, #ffeef7, #fff9fc 70%);
+        radial-gradient(
+            circle at center,
+            #513b4b,
+            #18151a 70%
+        );
 }
 
-.case-file {
+.start-card {
     width: min(700px, 100%);
     padding: 55px 45px;
     text-align: center;
-
-    background: #fffdfd;
-
-    border: 3px solid #d99abb;
-
-    border-radius: 30px;
-
-    box-shadow:
-        0 0 0 8px #fce3ef,
-        0 20px 50px rgba(170, 100, 140, 0.18);
 }
 
-.case-number {
-    color: #a94f82;
-    letter-spacing: 3px;
+.small-title {
+    color: #e4bfd0;
+    letter-spacing: 4px;
     font-size: 13px;
-    margin-bottom: 25px;
 }
 
-.magnifying-glass {
-    font-size: 60px;
+.big-icon {
+    font-size: 65px;
+    margin: 20px 0;
 }
 
-.case-file h1 {
+.start-card h1 {
     font-size: 42px;
     line-height: 1.1;
-    letter-spacing: 2px;
-    color: #67465b;
+    letter-spacing: 3px;
 }
 
 .location {
-    color: #a94f82;
-    margin-top: 20px;
+    color: #e4bfd0;
     font-size: 20px;
+    margin-top: 20px;
 }
 
-.mission-box {
+.mission {
+    background: #332b34;
+    border-left: 4px solid #d6a8bd;
+    padding: 22px;
     margin-top: 35px;
-    padding: 25px;
-
-    background: #fff1f7;
-
-    border-left: 5px solid #d88ab0;
-
-    border-radius: 15px;
-
     text-align: left;
 }
 
-.mission-box h3 {
-    color: #a94f82;
-    margin-bottom: 12px;
+.mission h3 {
+    color: #e4bfd0;
+    margin-bottom: 10px;
 }
 
-.mission-box p {
+.mission p {
     line-height: 1.7;
 }
 
-.case-file > button {
-    margin-top: 30px;
-    padding: 16px 30px;
 
-    background: #d88ab0;
-    color: white;
+/* ================= BUTTON ================= */
 
-    border-radius: 30px;
-
+.main-button {
+    margin-top: 25px;
+    padding: 15px 28px;
+    background: #d6a8bd;
+    color: #1a171b;
     font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.main-button:hover {
+    background: #e4bfd0;
 }
 
 
-/* =====================================================
-   HEADER
-===================================================== */
+/* ================= HEADER ================= */
 
-.header {
+header {
     position: fixed;
     top: 0;
     left: 0;
-
     width: 100%;
-
-    padding: 18px 30px;
-
-    background: rgba(255, 250, 253, 0.95);
-
-    border-bottom: 1px solid #eccddd;
+    padding: 17px 25px;
+    background: #211d22;
+    border-bottom: 1px solid #493d45;
 
     display: flex;
     justify-content: space-between;
@@ -213,205 +176,145 @@ button:hover {
     z-index: 10;
 }
 
-.case-label {
-    color: #a94f82;
+header span {
+    color: #e4bfd0;
     font-size: 11px;
     letter-spacing: 3px;
 }
 
-.header h2 {
+header h2 {
     font-size: 18px;
-    color: #67465b;
 }
 
 .score {
-    color: #a94f82;
+    color: #e4bfd0;
     font-size: 20px;
 }
 
 
-/* =====================================================
-   INVESTIGATION
-===================================================== */
+/* ================= CONTENT ================= */
 
-.main-content {
+.content {
     width: min(850px, 100%);
     text-align: center;
     padding-top: 90px;
 }
 
-.progress-container {
+.progress {
     width: 100%;
-    height: 8px;
-    background: #f0dce7;
-    margin-bottom: 10px;
-    border-radius: 20px;
-    overflow: hidden;
+    height: 7px;
+    background: #373139;
 }
 
 #progressBar {
-    height: 100%;
     width: 25%;
-    background: #d88ab0;
-    transition: 0.4s;
+    height: 100%;
+    background: #d6a8bd;
+    transition: 0.3s;
 }
 
 #progressText {
-    color: #9a8290;
-    margin-bottom: 25px;
+    color: #aaa;
+    margin: 10px 0 25px;
 }
+
+
+/* ================= EVIDENCE ================= */
 
 .evidence-card {
-    background: white;
-
-    border: 2px solid #eccddd;
-
-    border-radius: 25px;
-
     padding: 45px;
-
-    box-shadow:
-        0 15px 40px rgba(160, 100, 135, 0.12);
 }
 
-.clue-icon {
-    font-size: 65px;
-}
-
-.category {
+.tag {
     display: inline-block;
-
-    color: #a94f82;
-
-    border: 1px solid #d88ab0;
-
-    border-radius: 20px;
-
+    border: 1px solid #d6a8bd;
+    color: #e4bfd0;
     padding: 7px 15px;
-
     font-size: 12px;
+    letter-spacing: 2px;
 }
 
 .evidence-card h1 {
     margin: 20px 0;
-
     font-size: 34px;
-
-    color: #67465b;
 }
 
 #clueDescription {
     line-height: 1.8;
+    color: #ddd;
 }
 
-.learning-box {
+.learning {
     margin-top: 30px;
-
     padding: 22px;
-
-    background: #fff3f8;
-
+    background: #332b34;
+    border-left: 4px solid #d6a8bd;
     text-align: left;
-
-    border-left: 4px solid #d88ab0;
-
-    border-radius: 12px;
 }
 
-.learning-title {
-    color: #a94f82;
-    font-weight: bold;
-    margin-bottom: 10px;
+.learning strong {
+    color: #e4bfd0;
 }
 
-.learning-box p {
+.learning p {
+    margin-top: 10px;
     line-height: 1.7;
 }
 
-#nextClueButton {
-    margin-top: 25px;
 
-    padding: 15px 30px;
-
-    background: #d88ab0;
-    color: white;
-
-    border-radius: 25px;
-
-    font-weight: bold;
-}
-
-
-/* =====================================================
-   UHUD
-===================================================== */
+/* ================= UHUD ================= */
 
 #uhudScreen {
     background:
-        radial-gradient(circle, #fff0f6, #fff9fc);
+        radial-gradient(
+            circle,
+            #523b43,
+            #18151a
+        );
 }
 
 .situation-card {
     width: min(750px, 100%);
-
-    background: white;
-
     padding: 45px;
-
-    border: 2px solid #e4b8ce;
-
-    border-radius: 25px;
-
     text-align: center;
 }
 
 .warning {
-    color: #a94f82;
-
-    font-size: 13px;
-
+    color: #e4b878;
     letter-spacing: 3px;
-
+    font-size: 13px;
     margin-bottom: 15px;
 }
 
 .situation-card h1 {
     font-size: 40px;
-    color: #67465b;
-}
-
-.uhud-icon {
-    font-size: 65px;
-    margin: 20px;
 }
 
 .situation-card > p {
     line-height: 1.7;
+    color: #ddd;
 }
 
-.question {
+.situation-card h3 {
     margin-top: 25px;
-    font-weight: bold;
 }
 
-.answers {
+.answer-list {
     display: grid;
     gap: 12px;
     margin-top: 25px;
 }
 
-.answers button {
-    padding: 17px;
-
+.answer-list button {
+    padding: 16px;
     text-align: left;
+    background: #332e34;
+    color: white;
+    border: 1px solid #554b54;
+}
 
-    background: #fff5f9;
-
-    color: #493b46;
-
-    border: 1px solid #e6c7d6;
-
-    border-radius: 15px;
+.answer-list button:hover {
+    border-color: #d6a8bd;
 }
 
 #uhudFeedback {
@@ -419,309 +322,159 @@ button:hover {
     font-weight: bold;
 }
 
-#uhudContinue {
-    background: #d88ab0;
-    color: white;
 
-    padding: 14px 25px;
-
-    border-radius: 25px;
-
-    margin-top: 15px;
-}
-
-
-/* =====================================================
-   QUIZ
-===================================================== */
+/* ================= QUIZ ================= */
 
 .quiz-card {
     width: min(800px, 100%);
-
-    background: white;
-
-    border: 2px solid #eccddd;
-
-    border-radius: 25px;
-
     padding: 40px;
-
     text-align: center;
 }
 
-.quiz-top {
+.quiz-header {
     display: flex;
     justify-content: space-between;
-
-    color: #a94f82;
-
+    color: #e4bfd0;
     font-size: 13px;
-
-    margin-bottom: 40px;
-}
-
-.question-icon {
-    font-size: 50px;
+    margin-bottom: 30px;
 }
 
 .quiz-card h1 {
-    margin: 25px 0;
-
     font-size: 27px;
-
     line-height: 1.4;
-
-    color: #67465b;
+    margin: 20px 0;
 }
 
-.quiz-answers {
+#quizAnswers {
     display: grid;
     gap: 12px;
 }
 
 .quiz-answer {
     padding: 16px;
-
-    background: #fff5f9;
-
-    color: #493b46;
-
-    border: 1px solid #e6c7d6;
-
-    border-radius: 15px;
-
+    background: #332e34;
+    color: white;
+    border: 1px solid #554b54;
     text-align: left;
 }
 
-.correct {
-    border-color: #79a979 !important;
-    background: #edf8ed !important;
+.quiz-answer:hover {
+    border-color: #d6a8bd;
 }
 
-.wrong {
-    border-color: #c77d7d !important;
-    background: #fff0f0 !important;
+.quiz-answer.correct {
+    background: #263528;
+    border-color: #83b982;
+}
+
+.quiz-answer.wrong {
+    background: #392626;
+    border-color: #c06e6e;
 }
 
 #quizFeedback {
-    margin-top: 20px;
-
     min-height: 25px;
-
+    margin-top: 18px;
     font-weight: bold;
 }
 
-#nextQuestion {
-    background: #d88ab0;
-    color: white;
 
-    padding: 14px 25px;
-
-    margin-top: 15px;
-
-    border-radius: 25px;
-}
-
-
-/* =====================================================
-   MINI GAME
-===================================================== */
+/* ================= MINI GAME ================= */
 
 #miniGameScreen {
     background:
-        radial-gradient(circle at center, #fff0f7, #fff9fc);
-}
-
-.mini-game-card {
-    width: min(800px, 100%);
-
-    background: white;
-
-    border: 3px solid #d99abb;
-
-    border-radius: 30px;
-
-    padding: 35px;
-
-    text-align: center;
-
-    box-shadow:
-        0 20px 50px rgba(170, 100, 140, 0.15);
-}
-
-.mini-label {
-    color: #a94f82;
-
-    letter-spacing: 3px;
-
-    font-size: 13px;
-}
-
-.mini-game-card h1 {
-    margin: 12px 0;
-
-    color: #67465b;
-
-    font-size: 38px;
-}
-
-.mini-game-card > p {
-    line-height: 1.7;
-}
-
-.game-info {
-    display: flex;
-
-    justify-content: space-between;
-
-    margin: 25px 0 15px;
-
-    padding: 15px 20px;
-
-    background: #fff1f7;
-
-    border-radius: 20px;
-
-    color: #a94f82;
-}
-
-.flower-game-area {
-    position: relative;
-
-    height: 400px;
-
-    background:
-        linear-gradient(
-            #fff9fc,
-            #f8e8ef
+        radial-gradient(
+            circle at center,
+            #513b4b,
+            #18151a 70%
         );
+}
 
-    border: 2px dashed #d88ab0;
+.mini-card {
+    width: min(750px, 100%);
+    padding: 40px;
+    text-align: center;
+}
 
-    border-radius: 25px;
+.mini-card h1 {
+    font-size: 38px;
+    margin: 15px 0;
+}
 
+.mini-card p {
+    line-height: 1.7;
+    color: #ddd;
+}
+
+.flower-score {
+    font-size: 25px;
+    color: #e4bfd0;
+    margin: 20px;
+}
+
+#flowerArea {
+    height: 300px;
+    width: 100%;
+    background: #302830;
+    border: 1px solid #655765;
+    border-radius: 15px;
+    position: relative;
     overflow: hidden;
+    margin: 20px 0;
 }
 
-#gameMessage {
+#flowerButton {
     position: absolute;
-
-    inset: 0;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    color: #a94f82;
-
-    font-size: 20px;
-
-    pointer-events: none;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #d6a8bd;
+    font-size: 32px;
 }
 
-.flower-target {
-    position: absolute;
-
-    font-size: 45px;
-
-    cursor: pointer;
-
-    user-select: none;
-
-    animation: flowerPop 0.3s ease-out;
+#flowerButton:hover {
+    transform: scale(1.15);
 }
 
-@keyframes flowerPop {
-
-    from {
-        transform: scale(0);
-    }
-
-    to {
-        transform: scale(1);
-    }
-
-}
-
-#startMiniGame {
-    margin-top: 20px;
-
-    padding: 15px 30px;
-
-    background: #d88ab0;
-
-    color: white;
-
-    border-radius: 25px;
-
-    font-weight: bold;
-}
-
-#miniGameFeedback {
-    margin-top: 15px;
-
-    color: #a94f82;
-
-    font-weight: bold;
+#flowerMessage {
+    color: #e4bfd0;
 }
 
 
-/* =====================================================
-   RESULTS
-===================================================== */
+/* ================= RESULTS ================= */
 
 #resultScreen {
     background:
-        radial-gradient(circle at center, #ffeef7, #fff9fc 70%);
+        radial-gradient(
+            circle at center,
+            #513b4b,
+            #18151a 70%
+        );
 }
 
 .result-card {
     width: min(700px, 100%);
-
-    background: white;
-
-    border: 3px solid #d99abb;
-
-    border-radius: 30px;
-
     padding: 45px;
-
     text-align: center;
-}
-
-.case-complete {
-    color: #a94f82;
-
-    letter-spacing: 4px;
-
-    font-size: 13px;
 }
 
 .trophy {
     font-size: 75px;
-
     margin: 15px;
 }
 
 .result-card h1 {
     font-size: 35px;
-
-    color: #67465b;
 }
 
 .final-score {
     font-size: 70px;
-
-    color: #b96892;
-
+    color: #e4bfd0;
     margin: 20px;
 }
 
 .final-score small {
     font-size: 25px;
-
     color: #aaa;
 }
 
@@ -729,244 +482,73 @@ button:hover {
     line-height: 1.7;
 }
 
+
+/* ================= SUMMARY ================= */
+
 .summary {
     margin-top: 30px;
-
+    background: #332b34;
+    padding: 22px;
     text-align: left;
-
-    background: #fff3f8;
-
-    padding: 25px;
-
-    border-radius: 18px;
 }
 
 .summary h3 {
-    color: #a94f82;
-
-    margin-bottom: 20px;
+    color: #e4bfd0;
+    margin-bottom: 15px;
 }
 
-.summary-item {
+.summary div {
     display: grid;
-
-    grid-template-columns:
-        35px 150px 1fr;
-
-    gap: 10px;
-
+    grid-template-columns: 35px 150px 1fr;
+    gap: 8px;
     padding: 12px 0;
-
-    border-bottom:
-        1px solid #e6cbd8;
+    border-bottom: 1px solid #514751;
 }
 
-.summary-item:last-child {
+.summary div:last-child {
     border-bottom: none;
 }
 
-.summary-item span {
-    color: #9a8290;
+.summary span {
+    color: #aaa;
 }
 
-.result-card > button {
+
+/* ================= CAT ================= */
+
+.cat-section {
     margin-top: 30px;
+    padding: 25px;
+    background: #332b34;
+    border-radius: 15px;
+}
 
-    padding: 15px 25px;
-
-    background: #d88ab0;
-
-    color: white;
-
-    border-radius: 25px;
-
+.cat-section > div:first-child {
+    color: #e4bfd0;
     font-weight: bold;
+    letter-spacing: 2px;
 }
 
-
-/* =====================================================
-   DANCING CAT
-===================================================== */
-
-#catScreen {
-    background:
-        radial-gradient(circle at center, #ffe9f4, #fffaff 70%);
-}
-
-.cat-card {
-    width: min(700px, 100%);
-
-    background: white;
-
-    border: 3px solid #d99abb;
-
-    border-radius: 35px;
-
-    padding: 40px;
-
-    text-align: center;
-
-    box-shadow:
-        0 20px 60px rgba(170, 100, 140, 0.2);
-}
-
-.cat-title {
-    color: #a94f82;
-
-    letter-spacing: 3px;
-
-    font-size: 14px;
-}
-
-.cat-card h1 {
-    margin-top: 15px;
-
-    font-size: 38px;
-
-    color: #67465b;
-}
-
-.cat-card > p {
-    margin-top: 15px;
-
-    line-height: 1.7;
-}
-
-.cat-stage {
-    margin: 30px auto;
-
-    padding: 35px;
-
-    background: #fff1f7;
-
-    border-radius: 30px;
-
-    border: 2px dashed #d88ab0;
-
-    overflow: hidden;
-}
-
-#dancingCat {
-    font-size: 110px;
-
+.cat {
+    font-size: 75px;
+    margin: 15px;
     display: inline-block;
-
-    animation:
-        catDance
-        0.55s
-        infinite
-        alternate
-        ease-in-out;
+    animation: dance 0.55s infinite alternate;
 }
 
-@keyframes catDance {
+@keyframes dance {
 
     from {
-        transform:
-            rotate(-12deg)
-            translateY(5px);
+        transform: rotate(-12deg) translateY(0);
     }
 
     to {
-        transform:
-            rotate(12deg)
-            translateY(-12px);
+        transform: rotate(12deg) translateY(-12px);
     }
 }
 
-.sparkles {
-    font-size: 22px;
 
-    margin-bottom: 15px;
-
-    animation:
-        sparkle
-        1s
-        infinite
-        alternate;
-}
-
-@keyframes sparkle {
-
-    from {
-        transform: scale(0.95);
-        opacity: 0.6;
-    }
-
-    to {
-        transform: scale(1.1);
-        opacity: 1;
-    }
-}
-
-.music-notes {
-    color: #a94f82;
-
-    font-size: 30px;
-
-    margin-top: 10px;
-
-    animation:
-        notes
-        1s
-        infinite
-        alternate;
-}
-
-@keyframes notes {
-
-    from {
-        transform: translateX(-10px);
-    }
-
-    to {
-        transform: translateX(10px);
-    }
-}
-
-.cat-card h2 {
-    color: #a94f82;
-}
-
-#musicButton {
-    background: #d88ab0;
-
-    color: white;
-
-    padding: 15px 25px;
-
-    border-radius: 25px;
-
-    margin-top: 20px;
-
-    font-weight: bold;
-}
-
-.restart-button {
-    display: block;
-
-    margin: 15px auto 0;
-
-    background: #fff0f6 !important;
-
-    color: #a94f82 !important;
-
-    border: 1px solid #d88ab0 !important;
-}
-
-
-/* =====================================================
-   HIDDEN
-===================================================== */
-
-.hidden {
-    display: none !important;
-}
-
-
-/* =====================================================
-   MOBILE
-===================================================== */
+/* ================= MOBILE ================= */
 
 @media (max-width: 600px) {
 
@@ -974,23 +556,19 @@ button:hover {
         padding: 18px;
     }
 
-    .case-file {
+    .start-card {
         padding: 35px 22px;
     }
 
-    .case-file h1 {
+    .start-card h1 {
         font-size: 30px;
     }
 
-    .header {
-        padding: 15px;
-    }
-
-    .header h2 {
-        font-size: 14px;
-    }
-
-    .evidence-card {
+    .evidence-card,
+    .situation-card,
+    .quiz-card,
+    .mini-card,
+    .result-card {
         padding: 30px 20px;
     }
 
@@ -998,36 +576,15 @@ button:hover {
         font-size: 27px;
     }
 
-    .situation-card,
-    .quiz-card,
-    .result-card,
-    .cat-card,
-    .mini-game-card {
-        padding: 30px 20px;
-    }
-
-    .summary-item {
+    .summary div {
         grid-template-columns: 30px 1fr;
     }
 
-    .summary-item span {
+    .summary span {
         grid-column: 2;
     }
 
-    .game-info {
-        font-size: 13px;
+    #flowerArea {
+        height: 240px;
     }
-
-    .flower-game-area {
-        height: 350px;
-    }
-
-    .cat-card h1 {
-        font-size: 30px;
-    }
-
-    #dancingCat {
-        font-size: 85px;
-    }
-
 }
