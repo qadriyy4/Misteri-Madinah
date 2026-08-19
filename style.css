@@ -6,15 +6,85 @@
 
 body {
     font-family: Georgia, "Times New Roman", serif;
-    background: #f8f3f5;
-    color: #3f3038;
+    background: #fff9fc;
+    color: #493b46;
     min-height: 100vh;
+    overflow-x: hidden;
 }
+
+
+/* =====================================================
+   FLOATING FLOWERS
+===================================================== */
+
+.flowers {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.flowers span {
+    position: absolute;
+    font-size: 28px;
+    animation: floatFlower 8s linear infinite;
+    opacity: 0.5;
+}
+
+.flowers span:nth-child(1) {
+    left: 5%;
+}
+
+.flowers span:nth-child(2) {
+    left: 25%;
+    animation-delay: 2s;
+}
+
+.flowers span:nth-child(3) {
+    left: 50%;
+    animation-delay: 4s;
+}
+
+.flowers span:nth-child(4) {
+    left: 70%;
+    animation-delay: 1s;
+}
+
+.flowers span:nth-child(5) {
+    left: 85%;
+    animation-delay: 5s;
+}
+
+.flowers span:nth-child(6) {
+    left: 95%;
+    animation-delay: 3s;
+}
+
+@keyframes floatFlower {
+
+    0% {
+        top: -10%;
+        transform: rotate(0deg);
+    }
+
+    100% {
+        top: 110%;
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =====================================================
+   GENERAL
+===================================================== */
 
 .screen {
     display: none;
     min-height: 100vh;
     padding: 30px;
+    position: relative;
+    z-index: 1;
 }
 
 .screen.active {
@@ -27,101 +97,59 @@ button {
     font-family: inherit;
     cursor: pointer;
     border: none;
-    transition: 0.25s ease;
+    transition: 0.25s;
 }
 
 button:hover {
     transform: translateY(-3px);
 }
 
-/* ================= FLORAL BACKGROUNDS ================= */
 
-#startScreen,
-#resultScreen {
+/* =====================================================
+   START
+===================================================== */
+
+#startScreen {
     background:
-        radial-gradient(circle at 10% 15%, rgba(216, 164, 190, 0.35) 0 35px, transparent 36px),
-        radial-gradient(circle at 90% 20%, rgba(173, 196, 163, 0.35) 0 45px, transparent 46px),
-        radial-gradient(circle at 15% 85%, rgba(230, 188, 208, 0.35) 0 40px, transparent 41px),
-        radial-gradient(circle at 85% 85%, rgba(181, 203, 174, 0.35) 0 35px, transparent 36px),
-        #f8f3f5;
+        radial-gradient(circle at center, #ffeef7, #fff9fc 70%);
 }
-
-#startScreen::before,
-#resultScreen::before {
-    content: "🌸  🌿  🌷";
-    position: fixed;
-    top: 18px;
-    left: 20px;
-    font-size: 30px;
-    opacity: 0.75;
-    pointer-events: none;
-}
-
-#startScreen::after,
-#resultScreen::after {
-    content: "🌿  🌺  🌸";
-    position: fixed;
-    bottom: 18px;
-    right: 20px;
-    font-size: 30px;
-    opacity: 0.75;
-    pointer-events: none;
-}
-
-/* ================= START SCREEN ================= */
 
 .case-file {
     width: min(700px, 100%);
     padding: 55px 45px;
     text-align: center;
-    background: rgba(255, 255, 255, 0.95);
-    border: 2px solid #b88a9e;
-    border-radius: 24px;
+
+    background: #fffdfd;
+
+    border: 3px solid #d99abb;
+
+    border-radius: 30px;
 
     box-shadow:
-        0 15px 40px rgba(110, 75, 91, 0.15),
-        inset 0 0 0 8px rgba(226, 202, 213, 0.35);
-
-    position: relative;
-}
-
-.case-file::before {
-    content: "🌸";
-    position: absolute;
-    top: -25px;
-    right: 35px;
-    font-size: 45px;
-}
-
-.case-file::after {
-    content: "🌿";
-    position: absolute;
-    bottom: -20px;
-    left: 30px;
-    font-size: 45px;
+        0 0 0 8px #fce3ef,
+        0 20px 50px rgba(170, 100, 140, 0.18);
 }
 
 .case-number {
-    color: #9b647f;
-    letter-spacing: 4px;
+    color: #a94f82;
+    letter-spacing: 3px;
     font-size: 13px;
     margin-bottom: 25px;
 }
 
 .magnifying-glass {
     font-size: 60px;
-    margin-bottom: 15px;
 }
 
 .case-file h1 {
     font-size: 42px;
     line-height: 1.1;
-    letter-spacing: 3px;
-    color: #49323e;
+    letter-spacing: 2px;
+    color: #67465b;
 }
 
 .location {
-    color: #9b647f;
+    color: #a94f82;
     margin-top: 20px;
     font-size: 20px;
 }
@@ -129,85 +157,82 @@ button:hover {
 .mission-box {
     margin-top: 35px;
     padding: 25px;
-    background: #f4e8ee;
-    border-left: 4px solid #b88a9e;
-    border-radius: 12px;
+
+    background: #fff1f7;
+
+    border-left: 5px solid #d88ab0;
+
+    border-radius: 15px;
+
     text-align: left;
 }
 
 .mission-box h3 {
-    color: #9b647f;
+    color: #a94f82;
     margin-bottom: 12px;
 }
 
 .mission-box p {
     line-height: 1.7;
-    color: #59454f;
 }
 
 .case-file > button {
     margin-top: 30px;
     padding: 16px 30px;
-    background: #b88a9e;
+
+    background: #d88ab0;
     color: white;
+
     border-radius: 30px;
+
     font-weight: bold;
-    letter-spacing: 1px;
-    box-shadow: 0 6px 15px rgba(155, 100, 127, 0.25);
 }
 
-.case-file > button:hover {
-    background: #9b647f;
-}
 
-/* ================= HEADER ================= */
+/* =====================================================
+   HEADER
+===================================================== */
 
 .header {
     position: fixed;
     top: 0;
     left: 0;
+
     width: 100%;
+
     padding: 18px 30px;
 
-    background: rgba(255, 249, 252, 0.96);
+    background: rgba(255, 250, 253, 0.95);
 
-    border-bottom: 1px solid #decbd4;
+    border-bottom: 1px solid #eccddd;
 
     display: flex;
     justify-content: space-between;
     align-items: center;
 
     z-index: 10;
-
-    box-shadow: 0 3px 15px rgba(80, 50, 65, 0.08);
 }
 
 .case-label {
-    color: #9b647f;
+    color: #a94f82;
     font-size: 11px;
     letter-spacing: 3px;
 }
 
 .header h2 {
     font-size: 18px;
-    color: #49323e;
+    color: #67465b;
 }
 
 .score {
-    color: #9b647f;
+    color: #a94f82;
     font-size: 20px;
 }
 
-/* ================= INVESTIGATION ================= */
 
-#investigationScreen,
-#quizScreen,
-#uhudScreen {
-    background:
-        radial-gradient(circle at 5% 10%, rgba(218, 185, 202, 0.25), transparent 25%),
-        radial-gradient(circle at 95% 90%, rgba(188, 207, 181, 0.25), transparent 25%),
-        #f8f3f5;
-}
+/* =====================================================
+   INVESTIGATION
+===================================================== */
 
 .main-content {
     width: min(850px, 100%);
@@ -217,144 +242,142 @@ button:hover {
 
 .progress-container {
     width: 100%;
-    height: 7px;
-    background: #e4d9de;
+    height: 8px;
+    background: #f0dce7;
     margin-bottom: 10px;
-    border-radius: 10px;
+    border-radius: 20px;
     overflow: hidden;
 }
 
 #progressBar {
     height: 100%;
     width: 25%;
-    background: #b88a9e;
+    background: #d88ab0;
     transition: 0.4s;
 }
 
 #progressText {
-    color: #8a747e;
+    color: #9a8290;
     margin-bottom: 25px;
-    font-size: 14px;
 }
-
-/* ================= EVIDENCE CARD ================= */
 
 .evidence-card {
-    background: rgba(255, 252, 253, 0.96);
-    border: 1px solid #dcc8d2;
-    border-radius: 22px;
+    background: white;
+
+    border: 2px solid #eccddd;
+
+    border-radius: 25px;
+
     padding: 45px;
 
-    box-shadow: 0 15px 40px rgba(100, 65, 82, 0.10);
-
-    position: relative;
-}
-
-.evidence-card::before {
-    content: "🌿";
-    position: absolute;
-    top: 15px;
-    left: 20px;
-    font-size: 25px;
-    opacity: 0.7;
-}
-
-.evidence-card::after {
-    content: "🌸";
-    position: absolute;
-    top: 15px;
-    right: 20px;
-    font-size: 25px;
-    opacity: 0.7;
+    box-shadow:
+        0 15px 40px rgba(160, 100, 135, 0.12);
 }
 
 .clue-icon {
     font-size: 65px;
-    margin-bottom: 15px;
 }
 
 .category {
     display: inline-block;
-    color: #9b647f;
-    border: 1px solid #c69aad;
-    padding: 7px 15px;
-    font-size: 12px;
-    letter-spacing: 2px;
+
+    color: #a94f82;
+
+    border: 1px solid #d88ab0;
+
     border-radius: 20px;
-    background: #f8edf2;
+
+    padding: 7px 15px;
+
+    font-size: 12px;
 }
 
 .evidence-card h1 {
     margin: 20px 0;
+
     font-size: 34px;
-    color: #49323e;
+
+    color: #67465b;
 }
 
 #clueDescription {
     line-height: 1.8;
-    color: #66545d;
 }
 
 .learning-box {
     margin-top: 30px;
+
     padding: 22px;
-    background: #f3eee9;
+
+    background: #fff3f8;
+
     text-align: left;
-    border-left: 4px solid #a8b89f;
+
+    border-left: 4px solid #d88ab0;
+
     border-radius: 12px;
 }
 
 .learning-title {
-    color: #728467;
+    color: #a94f82;
     font-weight: bold;
     margin-bottom: 10px;
 }
 
 .learning-box p {
     line-height: 1.7;
-    color: #5d5550;
 }
 
 #nextClueButton {
     margin-top: 25px;
+
     padding: 15px 30px;
-    background: #b88a9e;
+
+    background: #d88ab0;
     color: white;
+
+    border-radius: 25px;
+
     font-weight: bold;
-    border-radius: 30px;
 }
 
-/* ================= UHUD ================= */
+
+/* =====================================================
+   UHUD
+===================================================== */
+
+#uhudScreen {
+    background:
+        radial-gradient(circle, #fff0f6, #fff9fc);
+}
 
 .situation-card {
     width: min(750px, 100%);
-    background: rgba(255, 252, 253, 0.97);
-    padding: 45px;
-    border: 1px solid #d5bdc9;
-    border-radius: 22px;
-    text-align: center;
-    box-shadow: 0 15px 40px rgba(100, 65, 82, 0.12);
-    position: relative;
-}
 
-.situation-card::before {
-    content: "🌿 🌸";
-    position: absolute;
-    top: 15px;
-    right: 20px;
-    font-size: 24px;
+    background: white;
+
+    padding: 45px;
+
+    border: 2px solid #e4b8ce;
+
+    border-radius: 25px;
+
+    text-align: center;
 }
 
 .warning {
-    color: #a87565;
+    color: #a94f82;
+
     font-size: 13px;
+
     letter-spacing: 3px;
+
     margin-bottom: 15px;
 }
 
 .situation-card h1 {
     font-size: 40px;
-    color: #49323e;
+    color: #67465b;
 }
 
 .uhud-icon {
@@ -364,12 +387,10 @@ button:hover {
 
 .situation-card > p {
     line-height: 1.7;
-    color: #66545d;
 }
 
 .question {
     margin-top: 25px;
-    color: #49323e !important;
     font-weight: bold;
 }
 
@@ -381,16 +402,16 @@ button:hover {
 
 .answers button {
     padding: 17px;
-    text-align: left;
-    background: #f5edf1;
-    color: #59454f;
-    border: 1px solid #ddcbd3;
-    border-radius: 12px;
-}
 
-.answers button:hover {
-    border-color: #b88a9e;
-    background: #eee0e7;
+    text-align: left;
+
+    background: #fff5f9;
+
+    color: #493b46;
+
+    border: 1px solid #e6c7d6;
+
+    border-radius: 15px;
 }
 
 #uhudFeedback {
@@ -399,48 +420,43 @@ button:hover {
 }
 
 #uhudContinue {
-    background: #b88a9e;
+    background: #d88ab0;
     color: white;
+
     padding: 14px 25px;
-    border-radius: 30px;
+
+    border-radius: 25px;
+
     margin-top: 15px;
 }
 
-/* ================= QUIZ ================= */
+
+/* =====================================================
+   QUIZ
+===================================================== */
 
 .quiz-card {
     width: min(800px, 100%);
-    background: rgba(255, 252, 253, 0.97);
-    border: 1px solid #dcc8d2;
+
+    background: white;
+
+    border: 2px solid #eccddd;
+
+    border-radius: 25px;
+
     padding: 40px;
+
     text-align: center;
-    border-radius: 22px;
-    box-shadow: 0 15px 40px rgba(100, 65, 82, 0.10);
-    position: relative;
-}
-
-.quiz-card::before {
-    content: "🌷";
-    position: absolute;
-    top: 15px;
-    left: 20px;
-    font-size: 25px;
-}
-
-.quiz-card::after {
-    content: "🌿";
-    position: absolute;
-    bottom: 15px;
-    right: 20px;
-    font-size: 25px;
 }
 
 .quiz-top {
     display: flex;
     justify-content: space-between;
-    color: #9b647f;
+
+    color: #a94f82;
+
     font-size: 13px;
-    letter-spacing: 1px;
+
     margin-bottom: 40px;
 }
 
@@ -450,9 +466,12 @@ button:hover {
 
 .quiz-card h1 {
     margin: 25px 0;
+
     font-size: 27px;
+
     line-height: 1.4;
-    color: #49323e;
+
+    color: #67465b;
 }
 
 .quiz-answers {
@@ -462,106 +481,284 @@ button:hover {
 
 .quiz-answer {
     padding: 16px;
-    background: #f5edf1;
-    color: #59454f;
-    border: 1px solid #ddcbd3;
-    text-align: left;
-    border-radius: 12px;
-}
 
-.quiz-answer:hover {
-    border-color: #b88a9e;
-    background: #eee0e7;
+    background: #fff5f9;
+
+    color: #493b46;
+
+    border: 1px solid #e6c7d6;
+
+    border-radius: 15px;
+
+    text-align: left;
 }
 
 .correct {
-    border-color: #83a47b !important;
-    background: #e8f0e5 !important;
+    border-color: #79a979 !important;
+    background: #edf8ed !important;
 }
 
 .wrong {
-    border-color: #c98282 !important;
-    background: #f5e5e5 !important;
+    border-color: #c77d7d !important;
+    background: #fff0f0 !important;
 }
 
 #quizFeedback {
     margin-top: 20px;
+
     min-height: 25px;
+
     font-weight: bold;
 }
 
 #nextQuestion {
-    background: #b88a9e;
+    background: #d88ab0;
     color: white;
+
     padding: 14px 25px;
+
     margin-top: 15px;
-    border-radius: 30px;
+
+    border-radius: 25px;
 }
 
-/* ================= RESULT ================= */
+
+/* =====================================================
+   MINI GAME
+===================================================== */
+
+#miniGameScreen {
+    background:
+        radial-gradient(circle at center, #fff0f7, #fff9fc);
+}
+
+.mini-game-card {
+    width: min(800px, 100%);
+
+    background: white;
+
+    border: 3px solid #d99abb;
+
+    border-radius: 30px;
+
+    padding: 35px;
+
+    text-align: center;
+
+    box-shadow:
+        0 20px 50px rgba(170, 100, 140, 0.15);
+}
+
+.mini-label {
+    color: #a94f82;
+
+    letter-spacing: 3px;
+
+    font-size: 13px;
+}
+
+.mini-game-card h1 {
+    margin: 12px 0;
+
+    color: #67465b;
+
+    font-size: 38px;
+}
+
+.mini-game-card > p {
+    line-height: 1.7;
+}
+
+.game-info {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin: 25px 0 15px;
+
+    padding: 15px 20px;
+
+    background: #fff1f7;
+
+    border-radius: 20px;
+
+    color: #a94f82;
+}
+
+.flower-game-area {
+    position: relative;
+
+    height: 400px;
+
+    background:
+        linear-gradient(
+            #fff9fc,
+            #f8e8ef
+        );
+
+    border: 2px dashed #d88ab0;
+
+    border-radius: 25px;
+
+    overflow: hidden;
+}
+
+#gameMessage {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #a94f82;
+
+    font-size: 20px;
+
+    pointer-events: none;
+}
+
+.flower-target {
+    position: absolute;
+
+    font-size: 45px;
+
+    cursor: pointer;
+
+    user-select: none;
+
+    animation: flowerPop 0.3s ease-out;
+}
+
+@keyframes flowerPop {
+
+    from {
+        transform: scale(0);
+    }
+
+    to {
+        transform: scale(1);
+    }
+
+}
+
+#startMiniGame {
+    margin-top: 20px;
+
+    padding: 15px 30px;
+
+    background: #d88ab0;
+
+    color: white;
+
+    border-radius: 25px;
+
+    font-weight: bold;
+}
+
+#miniGameFeedback {
+    margin-top: 15px;
+
+    color: #a94f82;
+
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   RESULTS
+===================================================== */
+
+#resultScreen {
+    background:
+        radial-gradient(circle at center, #ffeef7, #fff9fc 70%);
+}
 
 .result-card {
     width: min(700px, 100%);
-    background: rgba(255, 252, 253, 0.97);
-    border: 2px solid #b88a9e;
+
+    background: white;
+
+    border: 3px solid #d99abb;
+
+    border-radius: 30px;
+
     padding: 45px;
+
     text-align: center;
-    border-radius: 24px;
-    box-shadow: 0 15px 40px rgba(100, 65, 82, 0.12);
-    position: relative;
 }
 
 .case-complete {
-    color: #9b647f;
+    color: #a94f82;
+
     letter-spacing: 4px;
+
     font-size: 13px;
 }
 
 .trophy {
     font-size: 75px;
+
     margin: 15px;
 }
 
 .result-card h1 {
     font-size: 35px;
-    color: #49323e;
+
+    color: #67465b;
 }
 
 .final-score {
     font-size: 70px;
-    color: #9b647f;
+
+    color: #b96892;
+
     margin: 20px;
 }
 
 .final-score small {
     font-size: 25px;
-    color: #9a8991;
+
+    color: #aaa;
 }
 
 #resultMessage {
     line-height: 1.7;
-    color: #66545d;
 }
 
 .summary {
     margin-top: 30px;
+
     text-align: left;
-    background: #f3eee9;
+
+    background: #fff3f8;
+
     padding: 25px;
-    border-radius: 14px;
+
+    border-radius: 18px;
 }
 
 .summary h3 {
-    color: #728467;
+    color: #a94f82;
+
     margin-bottom: 20px;
 }
 
 .summary-item {
     display: grid;
-    grid-template-columns: 35px 150px 1fr;
+
+    grid-template-columns:
+        35px 150px 1fr;
+
     gap: 10px;
+
     padding: 12px 0;
-    border-bottom: 1px solid #ded5d0;
+
+    border-bottom:
+        1px solid #e6cbd8;
 }
 
 .summary-item:last-child {
@@ -569,25 +766,207 @@ button:hover {
 }
 
 .summary-item span {
-    color: #8a7b76;
+    color: #9a8290;
 }
 
 .result-card > button {
     margin-top: 30px;
+
     padding: 15px 25px;
-    background: #b88a9e;
+
+    background: #d88ab0;
+
     color: white;
+
+    border-radius: 25px;
+
     font-weight: bold;
-    border-radius: 30px;
 }
 
-/* ================= HIDDEN ================= */
+
+/* =====================================================
+   DANCING CAT
+===================================================== */
+
+#catScreen {
+    background:
+        radial-gradient(circle at center, #ffe9f4, #fffaff 70%);
+}
+
+.cat-card {
+    width: min(700px, 100%);
+
+    background: white;
+
+    border: 3px solid #d99abb;
+
+    border-radius: 35px;
+
+    padding: 40px;
+
+    text-align: center;
+
+    box-shadow:
+        0 20px 60px rgba(170, 100, 140, 0.2);
+}
+
+.cat-title {
+    color: #a94f82;
+
+    letter-spacing: 3px;
+
+    font-size: 14px;
+}
+
+.cat-card h1 {
+    margin-top: 15px;
+
+    font-size: 38px;
+
+    color: #67465b;
+}
+
+.cat-card > p {
+    margin-top: 15px;
+
+    line-height: 1.7;
+}
+
+.cat-stage {
+    margin: 30px auto;
+
+    padding: 35px;
+
+    background: #fff1f7;
+
+    border-radius: 30px;
+
+    border: 2px dashed #d88ab0;
+
+    overflow: hidden;
+}
+
+#dancingCat {
+    font-size: 110px;
+
+    display: inline-block;
+
+    animation:
+        catDance
+        0.55s
+        infinite
+        alternate
+        ease-in-out;
+}
+
+@keyframes catDance {
+
+    from {
+        transform:
+            rotate(-12deg)
+            translateY(5px);
+    }
+
+    to {
+        transform:
+            rotate(12deg)
+            translateY(-12px);
+    }
+}
+
+.sparkles {
+    font-size: 22px;
+
+    margin-bottom: 15px;
+
+    animation:
+        sparkle
+        1s
+        infinite
+        alternate;
+}
+
+@keyframes sparkle {
+
+    from {
+        transform: scale(0.95);
+        opacity: 0.6;
+    }
+
+    to {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+.music-notes {
+    color: #a94f82;
+
+    font-size: 30px;
+
+    margin-top: 10px;
+
+    animation:
+        notes
+        1s
+        infinite
+        alternate;
+}
+
+@keyframes notes {
+
+    from {
+        transform: translateX(-10px);
+    }
+
+    to {
+        transform: translateX(10px);
+    }
+}
+
+.cat-card h2 {
+    color: #a94f82;
+}
+
+#musicButton {
+    background: #d88ab0;
+
+    color: white;
+
+    padding: 15px 25px;
+
+    border-radius: 25px;
+
+    margin-top: 20px;
+
+    font-weight: bold;
+}
+
+.restart-button {
+    display: block;
+
+    margin: 15px auto 0;
+
+    background: #fff0f6 !important;
+
+    color: #a94f82 !important;
+
+    border: 1px solid #d88ab0 !important;
+}
+
+
+/* =====================================================
+   HIDDEN
+===================================================== */
 
 .hidden {
     display: none !important;
 }
 
-/* ================= MOBILE ================= */
+
+/* =====================================================
+   MOBILE
+===================================================== */
 
 @media (max-width: 600px) {
 
@@ -621,7 +1000,9 @@ button:hover {
 
     .situation-card,
     .quiz-card,
-    .result-card {
+    .result-card,
+    .cat-card,
+    .mini-game-card {
         padding: 30px 20px;
     }
 
@@ -633,11 +1014,20 @@ button:hover {
         grid-column: 2;
     }
 
-    .case-file::before {
+    .game-info {
+        font-size: 13px;
+    }
+
+    .flower-game-area {
+        height: 350px;
+    }
+
+    .cat-card h1 {
         font-size: 30px;
     }
 
-    .case-file::after {
-        font-size: 30px;
+    #dancingCat {
+        font-size: 85px;
     }
+
 }
