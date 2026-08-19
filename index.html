@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misteri Kepimpinan Rasulullah SAW di Madinah</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<section id="startScreen" class="screen active">
+
+    <div class="case-file">
+
+        <div class="case-number">PELAJARAN 22 • SIRAH</div>
+
+        <div class="magnifying-glass">🔎</div>
+
+        <h1>MISTERI<br>KEPIMPINAN<br>RASULULLAH SAW</h1>
+
+        <p class="location">📍 MADINAH</p>
+
+        <div class="mission-box">
+            <h3>🕵️ MISI ANDA</h3>
+
+            <p>
+                Selidiki bagaimana Rasulullah SAW membina
+                negara Islam Madinah dan membuktikan
+                kehebatan kepimpinan baginda.
+            </p>
+        </div>
+
+        <button onclick="startGame()">
+            MULAKAN SIASATAN →
+        </button>
+
+    </div>
+
+</section>
+
+
+<section id="investigationScreen" class="screen">
+
+    <header class="header">
+
+        <div>
+            <span class="case-label">CASE #22</span>
+            <h2>SIASATAN MADINAH</h2>
+        </div>
+
+        <div class="score">
+            ⭐ <span id="score">0</span>
+        </div>
+
+    </header>
+
+
+    <main class="main-content">
+
+        <div class="progress-container">
+            <div id="progressBar"></div>
+        </div>
+
+        <p id="progressText">Bukti 1 daripada 4</p>
+
+        <div class="evidence-card">
+
+            <div id="clueIcon" class="clue-icon">🕌</div>
+
+            <span id="categoryLabel" class="category">
+                IBADAH
+            </span>
+
+            <h1 id="clueTitle">
+                BUKTI 1: IBADAH
+            </h1>
+
+            <p id="clueDescription"></p>
+
+            <div class="learning-box">
+
+                <div class="learning-title">
+                    📚 APA YANG PERLU DIINGAT?
+                </div>
+
+                <p id="learningText"></p>
+
+            </div>
+
+        </div>
+
+        <button id="nextClueButton" onclick="nextClue()">
+            BUKTI SETERUSNYA →
+        </button>
+
+    </main>
+
+</section>
+
+
+<section id="uhudScreen" class="screen">
+
+    <div class="situation-card">
+
+        <div class="warning">⚠️ SITUASI GENTING</div>
+
+        <h1>PERANG UHUD</h1>
+
+        <div class="uhud-icon">🛡️</div>
+
+        <p>
+            Kumpulan pemanah meninggalkan lokasi mereka
+            sehingga memecahkan barisan tentera Islam.
+        </p>
+
+        <p class="question">
+            Apakah tindakan Rasulullah SAW dalam situasi ini?
+        </p>
+
+        <div class="answers">
+
+            <button onclick="uhudAnswer('wrong1')">
+                A. Panik dan menghentikan peperangan
+            </button>
+
+            <button onclick="uhudAnswer('correct')">
+                B. Menyusun strategi baharu dan membuat
+                pertahanan di kawasan tinggi
+            </button>
+
+            <button onclick="uhudAnswer('wrong2')">
+                C. Terus meninggalkan medan peperangan
+            </button>
+
+        </div>
+
+        <p id="uhudFeedback"></p>
+
+        <button
+            id="uhudContinue"
+            class="hidden"
+            onclick="startQuiz()">
+            TERUSKAN →
+        </button>
+
+    </div>
+
+</section>
+
+
+<section id="quizScreen" class="screen">
+
+    <div class="quiz-card">
+
+        <div class="quiz-top">
+
+            <span>🧠 UJIAN PEMAHAMAN</span>
+
+            <span>
+                Soalan <span id="questionNumber">1</span>/5
+            </span>
+
+        </div>
+
+        <div class="question-icon">❓</div>
+
+        <h1 id="questionText"></h1>
+
+        <div id="quizAnswers" class="quiz-answers"></div>
+
+        <p id="quizFeedback"></p>
+
+        <button
+            id="nextQuestion"
+            class="hidden"
+            onclick="nextQuestion()">
+            SOALAN SETERUSNYA →
+        </button>
+
+    </div>
+
+</section>
+
+
+<section id="resultScreen" class="screen">
+
+    <div class="result-card">
+
+        <div class="case-complete">
+            CASE COMPLETE
+        </div>
+
+        <div class="trophy">🏆</div>
+
+        <h1 id="resultTitle">
+            SIASATAN SELESAI!
+        </h1>
+
+        <div class="final-score">
+            <span id="finalScore">0</span>
+            <small>/ 10</small>
+        </div>
+
+        <p id="resultMessage"></p>
+
+        <div class="summary">
+
+            <h3>📚 APA YANG ANDA PELAJARI?</h3>
+
+            <div class="summary-item">
+                🕌 <strong>Ibadah</strong>
+                <span>Hubungan manusia dengan Allah SWT</span>
+            </div>
+
+            <div class="summary-item">
+                🤝 <strong>Kemasyarakatan</strong>
+                <span>Ukhwah dan kesatuan umat</span>
+            </div>
+
+            <div class="summary-item">
+                📜 <strong>Politik</strong>
+                <span>Kestabilan dan keamanan negara</span>
+            </div>
+
+            <div class="summary-item">
+                🛡️ <strong>Ketenteraan</strong>
+                <span>Mempertahankan agama dan nyawa</span>
+            </div>
+
+        </div>
+
+        <button onclick="restartGame()">
+            🔄 ULANG SIASATAN
+        </button>
+
+    </div>
+
+</section>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
