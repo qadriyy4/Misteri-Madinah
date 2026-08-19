@@ -3,32 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Misteri Kepimpinan Rasulullah SAW di Madinah</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+<!-- ================= START SCREEN ================= -->
+
 <section id="startScreen" class="screen active">
 
     <div class="case-file">
 
-        <div class="case-number">PELAJARAN 22 • SIRAH</div>
+        <div class="case-number">
+            PELAJARAN 22 • SIRAH
+        </div>
 
-        <div class="magnifying-glass">🔎</div>
+        <div class="magnifying-glass">
+            🔎
+        </div>
 
-        <h1>MISTERI<br>KEPIMPINAN<br>RASULULLAH SAW</h1>
+        <h1>
+            MISTERI<br>
+            KEPIMPINAN<br>
+            RASULULLAH SAW
+        </h1>
 
-        <p class="location">📍 MADINAH</p>
+        <p class="location">
+            📍 MADINAH
+        </p>
 
         <div class="mission-box">
-            <h3>🕵️ MISI ANDA</h3>
+
+            <h3>
+                🕵️ MISI ANDA
+            </h3>
 
             <p>
                 Selidiki bagaimana Rasulullah SAW membina
                 negara Islam Madinah dan membuktikan
                 kehebatan kepimpinan baginda.
             </p>
+
         </div>
 
         <button onclick="startGame()">
@@ -40,13 +58,22 @@
 </section>
 
 
+<!-- ================= INVESTIGATION ================= -->
+
 <section id="investigationScreen" class="screen">
 
     <header class="header">
 
         <div>
-            <span class="case-label">CASE #22</span>
-            <h2>SIASATAN MADINAH</h2>
+
+            <span class="case-label">
+                CASE #22
+            </span>
+
+            <h2>
+                SIASATAN MADINAH
+            </h2>
+
         </div>
 
         <div class="score">
@@ -59,14 +86,21 @@
     <main class="main-content">
 
         <div class="progress-container">
+
             <div id="progressBar"></div>
+
         </div>
 
-        <p id="progressText">Bukti 1 daripada 4</p>
+        <p id="progressText">
+            Bukti 1 daripada 4
+        </p>
+
 
         <div class="evidence-card">
 
-            <div id="clueIcon" class="clue-icon">🕌</div>
+            <div id="clueIcon" class="clue-icon">
+                🕌
+            </div>
 
             <span id="categoryLabel" class="category">
                 IBADAH
@@ -77,6 +111,7 @@
             </h1>
 
             <p id="clueDescription"></p>
+
 
             <div class="learning-box">
 
@@ -90,8 +125,13 @@
 
         </div>
 
-        <button id="nextClueButton" onclick="nextClue()">
+
+        <button
+            id="nextClueButton"
+            onclick="nextClue()">
+
             BUKTI SETERUSNYA →
+
         </button>
 
     </main>
@@ -99,15 +139,23 @@
 </section>
 
 
+<!-- ================= UHUD ================= -->
+
 <section id="uhudScreen" class="screen">
 
     <div class="situation-card">
 
-        <div class="warning">⚠️ SITUASI GENTING</div>
+        <div class="warning">
+            ⚠️ SITUASI GENTING
+        </div>
 
-        <h1>PERANG UHUD</h1>
+        <h1>
+            PERANG UHUD
+        </h1>
 
-        <div class="uhud-icon">🛡️</div>
+        <div class="uhud-icon">
+            🛡️
+        </div>
 
         <p>
             Kumpulan pemanah meninggalkan lokasi mereka
@@ -117,6 +165,7 @@
         <p class="question">
             Apakah tindakan Rasulullah SAW dalam situasi ini?
         </p>
+
 
         <div class="answers">
 
@@ -135,19 +184,25 @@
 
         </div>
 
+
         <p id="uhudFeedback"></p>
+
 
         <button
             id="uhudContinue"
             class="hidden"
             onclick="startQuiz()">
+
             TERUSKAN →
+
         </button>
 
     </div>
 
 </section>
 
+
+<!-- ================= QUIZ ================= -->
 
 <section id="quizScreen" class="screen">
 
@@ -155,33 +210,158 @@
 
         <div class="quiz-top">
 
-            <span>🧠 UJIAN PEMAHAMAN</span>
+            <span>
+                🧠 UJIAN PEMAHAMAN
+            </span>
 
             <span>
-                Soalan <span id="questionNumber">1</span>/5
+                Soalan
+                <span id="questionNumber">1</span>/5
             </span>
 
         </div>
 
-        <div class="question-icon">❓</div>
+
+        <div class="question-icon">
+            ❓
+        </div>
+
 
         <h1 id="questionText"></h1>
 
-        <div id="quizAnswers" class="quiz-answers"></div>
+
+        <div
+            id="quizAnswers"
+            class="quiz-answers">
+        </div>
+
 
         <p id="quizFeedback"></p>
+
 
         <button
             id="nextQuestion"
             class="hidden"
             onclick="nextQuestion()">
+
             SOALAN SETERUSNYA →
+
         </button>
 
     </div>
 
 </section>
 
+
+<!-- ================= MINI GAME ================= -->
+
+<section id="miniGameScreen" class="screen">
+
+    <div class="mini-game-card">
+
+        <div class="mini-game-label">
+            🌸 MINI SIASATAN 🌸
+        </div>
+
+        <h1>
+            CARI BUKTI TERSEMBUNYI
+        </h1>
+
+        <p class="mini-instruction">
+            🔎 Cari semua 5 bukti kepimpinan
+            Rasulullah SAW!
+        </p>
+
+
+        <div class="mini-progress">
+
+            Bukti ditemui:
+
+            <strong>
+                <span id="foundCount">0</span>/5
+            </strong>
+
+        </div>
+
+
+        <div
+            id="evidenceGarden"
+            class="evidence-garden">
+
+            <button
+                class="hidden-evidence"
+                onclick="findEvidence(this)">
+                🕌
+            </button>
+
+            <button
+                class="hidden-evidence"
+                onclick="findEvidence(this)">
+                🤝
+            </button>
+
+            <button
+                class="hidden-evidence"
+                onclick="findEvidence(this)">
+                📜
+            </button>
+
+            <button
+                class="hidden-evidence"
+                onclick="findEvidence(this)">
+                🛡️
+            </button>
+
+            <button
+                class="hidden-evidence"
+                onclick="findEvidence(this)">
+                🌿
+            </button>
+
+
+            <span class="garden-flower flower1">
+                🌸
+            </span>
+
+            <span class="garden-flower flower2">
+                🌷
+            </span>
+
+            <span class="garden-flower flower3">
+                🌺
+            </span>
+
+            <span class="garden-flower flower4">
+                🌿
+            </span>
+
+            <span class="garden-flower flower5">
+                🌸
+            </span>
+
+        </div>
+
+
+        <p id="miniGameFeedback">
+            🔎 Cari semua 5 bukti!
+        </p>
+
+
+        <button
+            id="miniGameContinue"
+            class="hidden"
+            onclick="showResults()">
+
+            LIHAT KEPUTUSAN →
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= RESULTS ================= -->
 
 <section id="resultScreen" class="screen">
 
@@ -191,47 +371,106 @@
             CASE COMPLETE
         </div>
 
-        <div class="trophy">🏆</div>
+
+        <div class="trophy">
+            🏆
+        </div>
+
 
         <h1 id="resultTitle">
             SIASATAN SELESAI!
         </h1>
 
+
         <div class="final-score">
-            <span id="finalScore">0</span>
-            <small>/ 10</small>
+
+            <span id="finalScore">
+                0
+            </span>
+
+            <small>
+                / 15
+            </small>
+
         </div>
+
 
         <p id="resultMessage"></p>
 
+
         <div class="summary">
 
-            <h3>📚 APA YANG ANDA PELAJARI?</h3>
+            <h3>
+                📚 APA YANG ANDA PELAJARI?
+            </h3>
+
 
             <div class="summary-item">
-                🕌 <strong>Ibadah</strong>
-                <span>Hubungan manusia dengan Allah SWT</span>
+
+                🕌
+
+                <strong>
+                    Ibadah
+                </strong>
+
+                <span>
+                    Hubungan manusia dengan Allah SWT
+                </span>
+
             </div>
 
-            <div class="summary-item">
-                🤝 <strong>Kemasyarakatan</strong>
-                <span>Ukhwah dan kesatuan umat</span>
-            </div>
 
             <div class="summary-item">
-                📜 <strong>Politik</strong>
-                <span>Kestabilan dan keamanan negara</span>
+
+                🤝
+
+                <strong>
+                    Kemasyarakatan
+                </strong>
+
+                <span>
+                    Ukhwah dan kesatuan umat
+                </span>
+
             </div>
 
+
             <div class="summary-item">
-                🛡️ <strong>Ketenteraan</strong>
-                <span>Mempertahankan agama dan nyawa</span>
+
+                📜
+
+                <strong>
+                    Politik
+                </strong>
+
+                <span>
+                    Kestabilan dan keamanan negara
+                </span>
+
+            </div>
+
+
+            <div class="summary-item">
+
+                🛡️
+
+                <strong>
+                    Ketenteraan
+                </strong>
+
+                <span>
+                    Mempertahankan agama dan nyawa
+                </span>
+
             </div>
 
         </div>
 
+
         <button onclick="restartGame()">
+
             🔄 ULANG SIASATAN
+
         </button>
 
     </div>
