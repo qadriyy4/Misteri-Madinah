@@ -1,12 +1,7 @@
-/* =====================================================
-   MISTERI KEPIMPINAN RASULULLAH SAW
-   ===================================================== */
-
-let clueIndex = 0;
-let questionIndex = 0;
+let currentClue = 0;
 let score = 0;
-let answered = false;
-let flowers = 0;
+let currentQuestion = 0;
+let questionAnswered = false;
 
 
 /* ================= CLUES ================= */
@@ -22,7 +17,7 @@ const clues = [
             "Asas dakwah Rasulullah SAW ialah menyeru manusia supaya menyembah Allah SWT Yang Esa. Baginda menjadi imam pada setiap solat fardu kecuali ketika baginda sakit.",
 
         learning:
-            "Rasulullah SAW menjadikan masjid sebagai syiar Islam, tempat masyarakat beribadah, menuntut ilmu dan menyelesaikan masalah."
+            "Rasulullah SAW menjadikan masjid sebagai syiar Islam, tempat tumpuan masyarakat untuk beribadah, menuntut ilmu dan menyelesaikan masalah. Baginda juga istiqamah menunaikan solat sunat dan qiamulail sebagai tanda syukur kepada Allah SWT."
     },
 
     {
@@ -34,7 +29,7 @@ const clues = [
             "Rasulullah SAW mempersaudarakan kaum Muhajirin dan Ansar dalam ikatan Islam. Setiap orang Ansar mengambil seorang Muhajirin sebagai saudaranya serta berjanji untuk membantunya.",
 
         learning:
-            "Orang Ansar memberikan bantuan seperti tempat tinggal dan harta. Rasulullah SAW juga mengadakan perjanjian untuk menjaga keselamatan dan keamanan Madinah."
+            "Orang Ansar memberikan bantuan seperti tempat tinggal dan harta. Rasulullah SAW juga mengadakan perjanjian dengan kaum Yahudi dan musyrikin Madinah untuk menjaga keselamatan dan keamanan Madinah."
     },
 
     {
@@ -46,7 +41,7 @@ const clues = [
             "Rasulullah SAW menggubal Piagam Madinah sebagai perlembagaan negara Madinah secara bertulis. Piagam ini dibina atas dasar tanggungjawab dan keadilan.",
 
         learning:
-            "Rasulullah SAW mengamalkan konsep syura dengan berbincang bersama para sahabat serta mengadakan perundingan dengan kabilah Arab di sekitar Madinah."
+            "Rasulullah SAW mengamalkan konsep syura dengan berbincang bersama para sahabat. Baginda juga mengadakan perundingan dan perjanjian persahabatan dengan kabilah Arab di sekitar Madinah."
     },
 
     {
@@ -55,10 +50,10 @@ const clues = [
         title: "BUKTI 4: MEMPERTAHANKAN NYAWA",
 
         description:
-            "Rasulullah SAW mengutamakan pendamaian berbanding peperangan. Baginda memperkuat umat Islam dengan ilmu serta kemahiran ketenteraan.",
+            "Rasulullah SAW mengutamakan pendamaian berbanding peperangan. Baginda menubuhkan pasukan peronda dan memperkuat umat Islam dengan ilmu serta kemahiran ketenteraan.",
 
         learning:
-            "Rasulullah SAW mengamalkan peperangan yang beretika seperti tidak membunuh orang awam dan tidak merosakkan tanaman."
+            "Rasulullah SAW mengamalkan peperangan yang beretika seperti tidak membunuh orang awam dan tidak merosakkan tanaman. Baginda juga mempelbagaikan strategi peperangan dan tidak panik ketika menghadapi situasi genting."
     }
 
 ];
@@ -141,32 +136,26 @@ const questions = [
 ];
 
 
-/* =====================================================
-   START GAME
-   ===================================================== */
+/* ================= START GAME ================= */
 
 function startGame() {
 
-    clueIndex = 0;
-    questionIndex = 0;
+    currentClue = 0;
     score = 0;
-    flowers = 0;
-
-    updateScore();
+    currentQuestion = 0;
+    questionAnswered = false;
 
     showScreen("investigationScreen");
 
-    showClue();
+    displayClue();
 }
 
 
-/* =====================================================
-   SHOW CLUE
-   ===================================================== */
+/* ================= DISPLAY CLUE ================= */
 
-function showClue() {
+function displayClue() {
 
-    const clue = clues[clueIndex];
+    const clue = clues[currentClue];
 
     document.getElementById("clueIcon").textContent =
         clue.icon;
@@ -184,12 +173,18 @@ function showClue() {
         clue.learning;
 
     document.getElementById("progressText").textContent =
-        `Bukti ${clueIndex + 1} daripada ${clues.length}`;
+        `Bukti ${currentClue + 1} daripada ${clues.length}`;
+
+    const progress =
+        ((currentClue + 1) / clues.length) * 100;
 
     document.getElementById("progressBar").style.width =
-        `${((clueIndex + 1) / clues.length) * 100}%`;
+        progress + "%";
 
-    if (clueIndex === clues.length - 1) {
+    document.getElementById("score").textContent =
+        score;
+
+    if (currentClue === clues.length - 1) {
 
         document.getElementById("nextClueButton").textContent =
             "PERGI KE SITUASI UHUD →";
@@ -198,104 +193,95 @@ function showClue() {
 
         document.getElementById("nextClueButton").textContent =
             "BUKTI SETERUSNYA →";
-
     }
 }
 
 
-/* =====================================================
-   NEXT CLUE
-   ===================================================== */
+/* ================= NEXT CLUE ================= */
 
 function nextClue() {
 
-    clueIndex++;
+    currentClue++;
 
-    if (clueIndex >= clues.length) {
+    if (currentClue >= clues.length) {
 
         showScreen("uhudScreen");
 
     } else {
 
-        showClue();
-
+        displayClue();
     }
 }
 
 
-/* =====================================================
-   UHUD
-   ===================================================== */
+/* ================= UHUD ================= */
 
-function answerUhud(correct) {
+function uhudAnswer(answer) {
 
     const feedback =
         document.getElementById("uhudFeedback");
 
     const buttons =
-        document.querySelectorAll(".answer-list button");
+        document.querySelectorAll(".answers button");
 
 
-    buttons.forEach(button => {
-        button.disabled = true;
-    });
-
-
-    if (correct) {
+    if (answer === "correct") {
 
         feedback.textContent =
-            "✅ Betul! Rasulullah SAW menyusun strategi dan menghadapi situasi genting dengan tenang.";
+            "✅ Betul! Rasulullah SAW menyusun strategi baharu dan membuat pertahanan di kawasan tinggi di Bukit Uhud.";
 
         feedback.style.color =
-            "#8bc486";
+            "#7eb77a";
 
     } else {
 
         feedback.textContent =
-            "❌ Kurang tepat. Rasulullah SAW tidak panik ketika menghadapi situasi genting.";
+            "❌ Kurang tepat. Rasulullah SAW tidak panik ketika berada dalam situasi genting.";
 
         feedback.style.color =
             "#d47a7a";
     }
 
 
-    document.getElementById("uhudNext")
+    buttons.forEach(button => {
+
+        button.disabled = true;
+        button.style.opacity = "0.6";
+
+    });
+
+
+    document.getElementById("uhudContinue")
         .classList.remove("hidden");
 }
 
 
-/* =====================================================
-   START QUIZ
-   ===================================================== */
+/* ================= START QUIZ ================= */
 
 function startQuiz() {
 
-    questionIndex = 0;
-    score = 0;
-
-    updateScore();
+    currentQuestion = 0;
+    questionAnswered = false;
 
     showScreen("quizScreen");
 
-    showQuestion();
+    displayQuestion();
 }
 
 
-/* =====================================================
-   SHOW QUESTION
-   ===================================================== */
+/* ================= DISPLAY QUESTION ================= */
 
-function showQuestion() {
-
-    answered = false;
+function displayQuestion() {
 
     const question =
-        questions[questionIndex];
+        questions[currentQuestion];
+
+    questionAnswered = false;
 
 
     document.getElementById("questionNumber")
         .textContent =
-        questionIndex + 1;
+        currentQuestion + 1;
 
 
     document.getElementById("questionText")
@@ -311,421 +297,499 @@ function showQuestion() {
         .classList.add("hidden");
 
 
-    const container =
+    const answerContainer =
         document.getElementById("quizAnswers");
 
-
-    container.innerHTML = "";
-
-
-    question.answers.forEach(
-        (answer, index) => {
-
-            const button =
-                document.createElement("button");
-
-            button.className =
-                "quiz-answer";
-
-            button.textContent =
-                `${String.fromCharCode(65 + index)}. ${answer}`;
+    answerContainer.innerHTML = "";
 
 
-            button.onclick = function() {
+    question.answers.forEach((answer, index) => {
 
-                checkAnswer(
-                    index,
-                    button
-                );
+        const button =
+            document.createElement("button");
 
-            };
+        button.className =
+            "quiz-answer";
 
+        button.textContent =
+            `${String.fromCharCode(65 + index)}. ${answer}`;
 
-            container.appendChild(button);
+        button.onclick = function () {
 
-        }
-    );
+            checkAnswer(index, button);
+
+        };
+
+        answerContainer.appendChild(button);
+
+    });
 }
 
 
-/* =====================================================
-   CHECK ANSWER
-   ===================================================== */
+/* ================= CHECK ANSWER ================= */
 
-function checkAnswer(
-    selected,
-    button
-) {
+function checkAnswer(selected, selectedButton) {
 
-    if (answered) {
+    if (questionAnswered) {
         return;
     }
 
-    answered = true;
+    questionAnswered = true;
 
 
     const question =
-        questions[questionIndex];
+        questions[currentQuestion];
 
 
-    const buttons =
-        document.querySelectorAll(
-            ".quiz-answer"
-        );
+    const allButtons =
+        document.querySelectorAll(".quiz-answer");
 
 
-    buttons.forEach(
-        btn => btn.disabled = true
-    );
+    allButtons.forEach(button => {
+
+        button.disabled = true;
+
+    });
 
 
     if (selected === question.correct) {
 
         score += 2;
 
-        button.classList.add("correct");
+        selectedButton.classList.add("correct");
 
-        document.getElementById(
-            "quizFeedback"
-        ).textContent =
+
+        document.getElementById("quizFeedback")
+            .textContent =
             "✅ Jawapan betul! +2 markah";
 
-        document.getElementById(
-            "quizFeedback"
-        ).style.color =
-            "#8bc486";
+
+        document.getElementById("quizFeedback")
+            .style.color =
+            "#7eb77a";
 
     } else {
 
-        button.classList.add("wrong");
+        selectedButton.classList.add("wrong");
 
-        buttons[
-            question.correct
-        ].classList.add("correct");
 
-        document.getElementById(
-            "quizFeedback"
-        ).textContent =
-            "❌ Kurang tepat. Jawapan yang betul telah ditunjukkan.";
+        allButtons[question.correct]
+            .classList.add("correct");
 
-        document.getElementById(
-            "quizFeedback"
-        ).style.color =
+
+        document.getElementById("quizFeedback")
+            .textContent =
+            "❌ Jawapan kurang tepat. Jawapan yang betul telah ditunjukkan.";
+
+
+        document.getElementById("quizFeedback")
+            .style.color =
             "#d47a7a";
     }
 
 
-    updateScore();
+    document.getElementById("score")
+        .textContent =
+        score;
 
 
-    document.getElementById(
-        "nextQuestion"
-    ).classList.remove(
-        "hidden"
-    );
+    document.getElementById("nextQuestion")
+        .classList.remove("hidden");
 }
 
 
-/* =====================================================
-   NEXT QUESTION
-
-   IMPORTANT:
-   After question 5, go to MINI GAME.
-   ===================================================== */
+/* ================= NEXT QUESTION ================= */
 
 function nextQuestion() {
 
-    questionIndex++;
+    currentQuestion++;
 
 
-    if (questionIndex >= questions.length) {
+    /*
+       IMPORTANT:
+       After question 5, DON'T go directly
+       to the results.
+
+       Go to the mini-game first.
+    */
+
+    if (currentQuestion >= questions.length) {
 
         startMiniGame();
 
-        return;
+    } else {
+
+        displayQuestion();
+
     }
-
-
-    showQuestion();
 }
 
 
-/* =====================================================
-   MINI GAME
-   ===================================================== */
+/* ================= MINI GAME ================= */
 
 function startMiniGame() {
 
-    flowers = 0;
-
-    document.getElementById(
-        "flowerScore"
-    ).textContent = "0";
-
-
-    document.getElementById(
-        "flowerMessage"
-    ).textContent =
-        "Cari bunga dan klik! 🌷";
-
-
-    document.getElementById(
-        "resultsButton"
-    ).classList.add(
-        "hidden"
-    );
-
-
-    document.getElementById(
-        "flowerButton"
-    ).style.display =
-        "block";
-
-
     showScreen("miniGameScreen");
 
-
-    moveFlower();
+    setupFlowerGame();
 }
 
 
-/* =====================================================
-   COLLECT FLOWER
-   ===================================================== */
+/* ================= FLOWER MINI GAME ================= */
 
-function collectFlower() {
-
-    flowers++;
+let flowersCollected = 0;
+const totalFlowers = 5;
 
 
-    document.getElementById(
-        "flowerScore"
-    ).textContent =
-        flowers;
+function setupFlowerGame() {
+
+    flowersCollected = 0;
 
 
-    if (flowers >= 5) {
-
-        document.getElementById(
-            "flowerMessage"
-        ).textContent =
-            "🌸 Semua bunga berjaya dikumpulkan! Tahniah!";
+    const flowerArea =
+        document.getElementById("flowerGame");
 
 
-        document.getElementById(
-            "flowerButton"
-        ).style.display =
-            "none";
+    const flowerCount =
+        document.getElementById("flowerCount");
 
 
-        document.getElementById(
-            "resultsButton"
-        ).classList.remove(
-            "hidden"
-        );
+    if (!flowerArea) {
 
+        /*
+           If the mini-game HTML hasn't been added yet,
+           skip safely to results instead of stopping.
+        */
+
+        showResults();
 
         return;
     }
 
 
-    moveFlower();
+    flowerArea.innerHTML = "";
+
+
+    flowerCount.textContent =
+        `0 / ${totalFlowers} bunga`;
+
+
+    for (
+        let i = 0;
+        i < totalFlowers;
+        i++
+    ) {
+
+        const flower =
+            document.createElement("button");
+
+
+        flower.className =
+            "game-flower";
+
+
+        flower.textContent =
+            ["🌸", "🌷", "🌼", "🌺", "🌻"][i];
+
+
+        flower.style.left =
+            Math.random() * 80 + 10 + "%";
+
+
+        flower.style.top =
+            Math.random() * 70 + 10 + "%";
+
+
+        flower.onclick = function () {
+
+            collectFlower(flower);
+
+        };
+
+
+        flowerArea.appendChild(flower);
+
+    }
 }
 
 
-/* =====================================================
-   MOVE FLOWER
-   ===================================================== */
+/* ================= COLLECT FLOWER ================= */
 
-function moveFlower() {
+function collectFlower(flower) {
 
-    const area =
-        document.getElementById(
-            "flowerArea"
-        );
-
-
-    const flower =
-        document.getElementById(
-            "flowerButton"
-        );
-
-
-    const maxX =
-        area.clientWidth - 65;
-
-
-    const maxY =
-        area.clientHeight - 65;
-
-
-    const x =
-        Math.random() *
-        Math.max(maxX, 0);
-
-
-    const y =
-        Math.random() *
-        Math.max(maxY, 0);
-
-
-    flower.style.left =
-        `${x}px`;
-
-
-    flower.style.top =
-        `${y}px`;
-}
-
-
-/* =====================================================
-   RESULTS
-   ===================================================== */
-
-function showResults() {
-
-    document.getElementById(
-        "finalScore"
-    ).textContent =
-        score;
-
-
-    const title =
-        document.getElementById(
-            "resultTitle"
-        );
-
-
-    const message =
-        document.getElementById(
-            "resultMessage"
-        );
-
-
-    if (score >= 8) {
-
-        title.textContent =
-            "SIASATAN CEMERLANG! 🏆";
-
-        message.textContent =
-            "Tahniah! Anda berjaya memahami kehebatan kepimpinan Rasulullah SAW di Madinah.";
-
-    } else if (score >= 6) {
-
-        title.textContent =
-            "SIASATAN BERJAYA! 🔎";
-
-        message.textContent =
-            "Bagus! Anda telah memahami kebanyakan isi penting.";
-
-    } else {
-
-        title.textContent =
-            "TERUSKAN USAHA! 📚";
-
-        message.textContent =
-            "Cuba lagi dan ulang kaji bukti-bukti yang diberikan.";
-
+    if (
+        flower.classList.contains("collected")
+    ) {
+        return;
     }
 
 
-    showScreen("resultScreen");
+    flower.classList.add("collected");
+
+    flowersCollected++;
+
+
+    document.getElementById("flowerCount")
+        .textContent =
+        `${flowersCollected} / ${totalFlowers} bunga`;
+
+
+    if (
+        flowersCollected >= totalFlowers
+    ) {
+
+        document.getElementById("flowerMessage")
+            .textContent =
+            "🌸 Semua bunga telah dikumpulkan! Hebat!";
+
+
+        document.getElementById("finishMiniGame")
+            .classList.remove("hidden");
+
+    }
 }
 
 
-/* =====================================================
-   RESTART
-   ===================================================== */
+/* ================= FINISH MINI GAME ================= */
 
-function restartGame() {
+function finishMiniGame() {
 
-    clueIndex = 0;
-    questionIndex = 0;
-    score = 0;
-    flowers = 0;
+    showResults();
 
-
-    document.getElementById(
-        "uhudFeedback"
-    ).textContent = "";
-
-
-    document.getElementById(
-        "uhudNext"
-    ).classList.add(
-        "hidden"
-    );
-
-
-    document.getElementById(
-        "flowerButton"
-    ).style.display =
-        "block";
-
-
-    document.getElementById(
-        "resultsButton"
-    ).classList.add(
-        "hidden"
-    );
-
-
-    updateScore();
-
-
-    showScreen(
-        "startScreen"
-    );
 }
 
 
-/* =====================================================
-   SCORE
-   ===================================================== */
+/* ================= CELEBRATION SOUND ================= */
 
-function updateScore() {
+function playCelebrationSound() {
 
-    document.getElementById(
-        "score"
-    ).textContent =
-        score;
-}
+    const AudioContext =
+        window.AudioContext ||
+        window.webkitAudioContext;
 
 
-/* =====================================================
-   SCREEN SWITCHER
-   ===================================================== */
+    if (!AudioContext) {
+        return;
+    }
 
-function showScreen(id) {
 
-    document.querySelectorAll(
-        ".screen"
-    ).forEach(
-        screen => {
+    const audio =
+        new AudioContext();
 
-            screen.classList.remove(
-                "active"
+
+    const notes = [
+
+        523.25,
+        659.25,
+        783.99,
+        1046.50,
+        1318.51
+
+    ];
+
+
+    notes.forEach(
+        (frequency, index) => {
+
+            const oscillator =
+                audio.createOscillator();
+
+
+            const gain =
+                audio.createGain();
+
+
+            oscillator.type =
+                "sine";
+
+
+            oscillator.frequency.value =
+                frequency;
+
+
+            const start =
+                audio.currentTime +
+                index * 0.16;
+
+
+            gain.gain.setValueAtTime(
+                0.001,
+                start
+            );
+
+
+            gain.gain.exponentialRampToValueAtTime(
+                0.25,
+                start + 0.03
+            );
+
+
+            gain.gain.exponentialRampToValueAtTime(
+                0.001,
+                start + 0.35
+            );
+
+
+            oscillator.connect(gain);
+
+            gain.connect(
+                audio.destination
+            );
+
+
+            oscillator.start(start);
+
+
+            oscillator.stop(
+                start + 0.4
             );
 
         }
     );
 
 
+    setTimeout(() => {
+
+        audio.close();
+
+    }, 1800);
+}
+
+
+/* ================= RESULTS ================= */
+
+function showResults() {
+
+    /*
+       🎉 Celebration sound happens ONLY here.
+    */
+
+    playCelebrationSound();
+
+
+    showScreen("resultScreen");
+
+
+    document.getElementById("finalScore")
+        .textContent =
+        score;
+
+
+    const resultTitle =
+        document.getElementById("resultTitle");
+
+
+    const resultMessage =
+        document.getElementById("resultMessage");
+
+
+    if (score >= 8) {
+
+        resultTitle.textContent =
+            "SIASATAN CEMERLANG! 🏆";
+
+        resultMessage.textContent =
+            "Tahniah! Anda berjaya memahami kehebatan kepimpinan Rasulullah SAW di Madinah.";
+
+    } else if (score >= 6) {
+
+        resultTitle.textContent =
+            "SIASATAN BERJAYA! 🔎";
+
+        resultMessage.textContent =
+            "Bagus! Anda telah memahami kebanyakan isi penting. Ulang kaji beberapa bahagian untuk mendapatkan markah yang lebih tinggi.";
+
+    } else {
+
+        resultTitle.textContent =
+            "TERUSKAN USAHA! 📚";
+
+        resultMessage.textContent =
+            "Cuba lagi! Baca semula bukti-bukti yang diberikan dan selesaikan kes sekali lagi.";
+    }
+}
+
+
+/* ================= RESTART ================= */
+
+function restartGame() {
+
+    currentClue = 0;
+    score = 0;
+    currentQuestion = 0;
+    questionAnswered = false;
+    flowersCollected = 0;
+
+
+    const uhudFeedback =
+        document.getElementById(
+            "uhudFeedback"
+        );
+
+
+    if (uhudFeedback) {
+
+        uhudFeedback.textContent = "";
+
+    }
+
+
+    const uhudContinue =
+        document.getElementById(
+            "uhudContinue"
+        );
+
+
+    if (uhudContinue) {
+
+        uhudContinue.classList.add(
+            "hidden"
+        );
+
+    }
+
+
+    const finishMiniGame =
+        document.getElementById(
+            "finishMiniGame"
+        );
+
+
+    if (finishMiniGame) {
+
+        finishMiniGame.classList.add(
+            "hidden"
+        );
+
+    }
+
+
+    showScreen("startScreen");
+}
+
+
+/* ================= SCREEN CHANGER ================= */
+
+function showScreen(screenId) {
+
+    document.querySelectorAll(".screen")
+        .forEach(screen => {
+
+            screen.classList.remove(
+                "active"
+            );
+
+        });
+
+
     const screen =
-        document.getElementById(id);
+        document.getElementById(screenId);
 
 
     if (screen) {
 
         screen.classList.add(
             "active"
-        );
-
-    } else {
-
-        console.error(
-            "Screen does not exist:",
-            id
         );
 
     }
